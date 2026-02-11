@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Menu - QR Code</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding-bottom:90px;
+}
+
+header{
+    background:#ff7a18;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    background:#fff;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav button{
+    border:none;
+    background:none;
+    padding:15px 25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+nav button.active{
+    border-bottom:3px solid #ff7a18;
+    color:#ff7a18;
+}
+
+section{
+    display:none;
+    padding:20px;
+}
+
+section.active{
+    display:block;
+}
+
+/* เมนู */
+.menu-item{
+    background:white;
+    margin-bottom:15px;
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.menu-item img{
+    width:80px;
+    height:80px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.menu-info{
+    flex:1;
+}
+
+.menu-info h3{
+    margin:0;
+}
+
+.price{
+    color:#ff7a18;
+    font-weight:bold;
+}
+
+.menu-item button{
+    background:#ff7a18;
+    border:none;
+    color:white;
+    padding:8px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* แถบรวมราคา */
+.order-bar{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#ff7a18;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    padding:15px;
+    box-shadow:0 -2px 6px rgba(0,0,0,0.2);
+}
+
+.order-bar h3{
+    margin:0;
+}
+
+.order-bar button{
+    background:white;
+    color:#ff7a18;
+    border:none;
+    padding:8px 18px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:10px;
+    color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 Smart Menu</h1>
+    <p>ระบบเมนูอาหารออนไลน์ผ่าน QR Code</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showMenu('main', this)">อาหารจานหลัก</button>
+    <button onclick="showMenu('drink', this)">เครื่องดื่ม</button>
+    <button onclick="showMenu('dessert', this)">ของหวาน</button>
+</nav>
+
+<section id="main" class="active">
+    <div class="menu-item">
+        <img src="https://static.thairath.co.th/media/dFQROr7oWzulq5Fa7HSkbWEBNcagHK51G41BTet8mWSzHrXyNqsL6A0SRvgA98emXDt.jpg">
+        <div class="menu-info">
+            <h3>ข้าวกะเพราหมูกรอบ</h3>
+            <p class="price">65 บาท</p>
+        </div>
+        <button onclick="addPrice(65)">สั่ง</button>
+    </div>
+
+    <div class="menu-item">
+        <img src="https://ap-southeast-2-seek-apac.graphassets.com/AEzBCRO50TYyqbV6XzRDQz/resize=width:1200,height:628/mC9OJwoNTPCAnsc1w1Ua">
+        <div class="menu-info">
+            <h3>ข้าวกะเพราหมู</h3>
+            <p class="price">55 บาท</p>
+        </div>
+        <button onclick="addPrice(55)">สั่ง</button>
+    </div>
+
+    <div class="menu-item">
+        <img src="https://s359.kapook.com/pagebuilder/23c46b9f-25d8-4c17-9178-a49db2d9a324.jpg">
+        <div class="menu-info">
+            <h3>ข้าวกะเพราทะเล</h3>
+            <p class="price">60 บาท</p>
+        </div>
+        <button onclick="addPrice(60)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://s359.kapook.com/pagebuilder/dbd0a0fd-734e-4916-8dd7-47adb0aba5db.jpg">
+        <div class="menu-info">
+            <h3>ผัดพริกแกงไก่</h3>
+            <p class="price">50 บาท</p>
+        </div>
+        <button onclick="addPrice(50)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://s359.kapook.com/pagebuilder/9dbc7505-3b39-4b7f-85b4-1c88c2a01e7f.jpg">
+        <div class="menu-info">
+            <h3>ผัดพริกแกงหมู</h3>
+            <p class="price">50 บาท</p>
+        </div>
+        <button onclick="addPrice(50)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://ap-southeast-2-seek-apac.graphassets.com/AEzBCRO50TYyqbV6XzRDQz/resize=width:1200,height:628/7t0Ej8OlSRmLNxngaWXm">
+        <div class="menu-info">
+            <h3>ผัดคะน้าหมูกรอบ</h3>
+            <p class="price">65 บาท</p>
+        </div>
+        <button onclick="addPrice(65)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://ap-southeast-2-seek-apac.graphassets.com/AEzBCRO50TYyqbV6XzRDQz/resize=width:1200,height:628/fItHY0qTSybWjvOOEKiO">
+        <div class="menu-info">
+            <h3>กุ้งคั่วพริกเกลือ</h3>
+            <p class="price">60 บาท</p>
+        </div>
+        <button onclick="addPrice(60)">สั่ง</button>
+    </div>
+     <div class="menu-item">
+        <img src="https://api2.krua.co/wp-content/uploads/2022/03/RT1708_ImageBanner_1140x507.jpg">
+        <div class="menu-info">
+            <h3>หมูทอดกระเทียม</h3>
+            <p class="price">50 บาท</p>
+        </div>
+        <button onclick="addPrice(50)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="data:image/jpeg;base64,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">
+        <div class="menu-info">
+            <h3>ไก่ทอดกระเทียม</h3>
+            <p class="price">50 บาท</p>
+        </div>
+        <button onclick="addPrice(50)">สั่ง</button>
+    </div>
+       <div class="menu-item">
+        <img src="https://s359.kapook.com/pagebuilder/ced6a9d6-91fa-4b0e-b37e-01b50c404ab5.jpg">
+        <div class="menu-info">
+            <h3>ข้าวผัด</h3>
+            <p class="price">50 บาท</p>
+        </div>
+        <button onclick="addPrice(50)">สั่ง</button>
+    </div>
+      <div class="menu-item">
+        <img src="https://www.maggi.co.th/sites/default/files/srh_recipes/cd39f7ba3b9d2b2731a5d054a698ee0d.jpeg">
+        <div class="menu-info">
+            <h3>ข้าวไข่เจียว</h3>
+            <p class="price">40 บาท</p>
+        </div>
+        <button onclick="addPrice(40)">สั่ง</button>
+    </div>
+      <div class="menu-item">
+        <img src="https://d3h1lg3ksw6i6b.cloudfront.net/media/image/2023/04/24/5608757681874e1ea5df1aa41d5b2e3d_How_To_Make_Tom_Yam_Kung_The_Epitome_Of_Delicious_And_Nutritious_Thai_Cuisine3.jpg">
+        <div class="menu-info">
+            <h3>ต้มยำรวม</h3>
+            <p class="price">70 บาท</p>
+        </div>
+        <button onclick="addPrice(70)">สั่ง</button>
+    </div>
+</section>
+
+<section id="drink">
+    <div class="menu-item">
+        <img src="https://aromathailand.com/wp-content/uploads/2024/02/a.jpg">
+        <div class="menu-info">
+            <h3>ชาเย็น</h3>
+            <p class="price">30 บาท</p>
+        </div>
+        <button onclick="addPrice(30)">สั่ง</button>
+    </div>
+
+    <div class="menu-item">
+        <img src="https://www.nestleprofessional.co.th/sites/default/files/styles/np_recipe_detail/public/2022-04/nescafe-iced-espresso-540x400.jpg?itok=cGl4pcYu">
+        <div class="menu-info">
+            <h3>กาแฟเย็น</h3>
+            <p class="price">35 บาท</p>
+        </div>
+        <button onclick="addPrice(35)">สั่ง</button>
+    </div>
+       <div class="menu-item">
+        <img src="https://s3.ap-southeast-1.amazonaws.com/media.motherhood.co.uk/wp-content/uploads/2019/08/05154146/soda5-1024x682.jpg">
+        <div class="menu-info">
+            <h3>น้ำอัดลม</h3>
+            <p class="price">20 บาท</p>
+        </div>
+        <button onclick="addPrice(20)">สั่ง</button>
+    </div>
+     <div class="menu-item">
+        <img src="https://s.isanook.com/he/0/ud/6/34305/drinking-water.jpg?ip/resize/w850/q80/jpg">
+        <div class="menu-info">
+            <h3>น้ำเปล่า</h3>
+            <p class="price">10 บาท</p>
+        </div>
+        <button onclick="addPrice(10)">สั่ง</button>
+    </div>
+</section>
+
+<section id="dessert">
+    <div class="menu-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdjMENsMt69GX7cjW5Vb8W4CPFOZmYZixx6g&s">
+        <div class="menu-info">
+            <h3>ไอศกรีม</h3>
+            <p class="price">35 บาท</p>
+        </div>
+        <button onclick="addPrice(35)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtj9B4caQpAB3L9LRVRpvKzRarpHyJLsbWJQ&s">
+        <div class="menu-info">
+            <h3>ลอดช่องน้ำกะทิ</h3>
+            <p class="price">35 บาท</p>
+        </div>
+        <button onclick="addPrice(35)">สั่ง</button>
+    </div>
+    <div class="menu-item">
+        <img src="https://www.maeban.co.th/upfiles/blog/%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%96%E0%B9%89%E0%B8%A7%E0%B8%A2.jpg">
+        <div class="menu-info">
+            <h3>ขนมถ้วยใบเตย</h3>
+            <p class="price">25 บาท</p>
+        </div>
+        <button onclick="addPrice(25)">สั่ง</button>
+    </div>
+</section>
+
+<div class="order-bar">
+    <h3>💰 รวม <span id="total">0</span> บาท</h3>
+    <button onclick="resetTotal()">ล้างรายการ</button>
+</div>
+
+<footer>
+    <p>จัดทำเพื่อการศึกษา ระดับ ปวส.2</p>
+</footer>
+
+<script>
+let total = 0;
+
+function showMenu(menu, btn){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById(menu).classList.add('active');
+    btn.classList.add('active');
+}
+
+function addPrice(price){
+    total += price;
+    document.getElementById("total").innerText = total;
+}
+
+function resetTotal(){
+    total = 0;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
